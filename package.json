@@ -1,6 +1,6 @@
 {
   "name": "na-license",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Zero-dependency npx CLI & interactive TUI selector to audit repository configs and upgrade to NAL (No AnthropicPBC-Like) or NC licenses with optional Springing-CC0 anti-enclosure locks.",
   "type": "module",
   "bin": {
