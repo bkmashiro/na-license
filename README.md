@@ -30,6 +30,14 @@ npx na-license restore
 
 *(Install globally with `npm i -g na-license` to use `na-license` or the short alias `nal`.)*
 
+## Copy-Paste Prompt for Your AI Agent
+
+Paste this directly into your coding agent to audit and migrate the current repo (or your GitHub repos) using `na-license`:
+
+```text
+Use `npx na-license` (https://github.com/bkmashiro/na-license) to audit this repository's license and package manifests (`npx na-license scan .`), preview the NAL migration diff (`npx na-license diff . --mode nal`), and show me what will change (including any dual-license leftovers or manifest files). Once I confirm, apply the migration with `npx na-license -y` and verify the repo is clean.
+```
+
 ## Why
 
 Most open-source projects default to MIT or Apache-2.0. That lets closed-weight frontier AI companies (such as Anthropic and similar gatekeepers) freely ingest your code, papers, and datasets into proprietary models — even while they restrict external researchers from doing pretraining/architecture R&D or lobby against open-weight models.

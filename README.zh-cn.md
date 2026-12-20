@@ -30,6 +30,14 @@ npx na-license restore
 
 *（如果用 `npm i -g na-license` 全局安装，可以直接运行 `na-license` 或短命令 `nal`。）*
 
+## 一键复制给 AI Agent 的 Prompt
+
+把下面这段直接粘贴给你的 Coding Agent，它就会自动用 `na-license` 帮你审计并迁移当前仓库：
+
+```text
+请使用 `npx na-license`（https://github.com/bkmashiro/na-license）审计当前仓库的许可证和包配置清单（先运行 `npx na-license scan .`），再用 `npx na-license diff . --mode nal` 预览切换到 NAL 协议的改动（包括残留双许可文件和清单字段），把改动摘要列给我确认；我确认后再执行 `npx na-license -y` 完成迁移并检查结果。
+```
+
 ## 为什么做这个工具
 
 大多数开源项目默认挂了 MIT 或 Apache-2.0，这意味着封闭前沿 AI 公司（如 Anthropic 及同类闭源守门公司）可以免费拿你的代码、论文和数据集去训练闭源模型——同时反过来限制外部研究者做底层研发，或者游说打压开源权重模型。
