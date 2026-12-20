@@ -1,71 +1,71 @@
-# na-license — Repository License Auditor & NAL / NC License Switcher
+# na-license
 
 [English](./README.md) | [简体中文](./README.zh-cn.md)
 
 [![License: MITNAL-UseOnly-1.0-CC0Lock](https://img.shields.io/badge/License-MITNAL--UseOnly--1.0--CC0Lock-purple.svg)](LICENSE)
 
-Zero-dependency (`dependencies: {}`) Node.js CLI & interactive TUI to audit local or GitHub repositories, fix package manifest / dual-license bypass issues, and switch cleanly to **NAL (`No AnthropicPBC-Like`)**, **NC (`MITNC` / `Non-Commercial`)**, or **Anti-Closed-AI** licenses — with optional **Scorched-Earth Springing-CC0** anti-enclosure locks.
+**Switch your open-source repos to NAL (No AnthropicPBC-Like) or NC licenses — without leaving dual-license loopholes behind.**
 
-## Quick Start (`npx` — Zero Install)
+## Why
+
+Most open-source projects default to MIT or Apache-2.0. That lets closed-weight frontier AI companies (such as Anthropic and similar gatekeepers) freely ingest your code, papers, and datasets into proprietary models — even while they restrict external researchers from doing pretraining/architecture R&D or lobby against open-weight models.
+
+Manually switching a repository's license is tedious and error-prone:
+- Leaving a sibling `LICENSE-MIT` or `LICENSE-APACHE` file creates an `OR` loophole that lets excluded parties bypass your new license.
+- Package manifests (`Cargo.toml`, `pyproject.toml`, `package.json`, `composer.json`, `setup.cfg`) still declare `MIT` / `Apache-2.0` and OSI Trove classifiers.
+- Updating dozens of repos on GitHub one by one takes forever.
+
+## What `na-license` Does
+
+Run one command and it handles the whole migration cleanly:
+
+1. **Audits your repo** — detects your current license, dual-license leftovers, and manifest files across Rust, Python, JS/TS, and PHP.
+2. **Matches & upgrades your license** — automatically maps your existing base license (`MIT` -> `MITNAL-1.0`, `Apache-2.0` / dual `MIT OR Apache-2.0` -> `Apache-2.0-NAL-1.0`, `BSD` -> `BSD-3-Clause-NAL-1.0`, `GPL/MPL` -> `NAL-Addendum-1.0`), or lets you mix and match base grants, exclusion policies (`NAL`, `NC / No Claude`, `No Closed-Weight AI`, `Strict Non-AI`, `Non-Commercial`), and an optional **Springing CC0-1.0** anti-enclosure lock (which releases prior versions into the public domain if anyone ever tries to close-source the project or sell a private waiver).
+3. **Closes loopholes automatically** — archives leftover permissive `LICENSE-*` files, updates manifest metadata without wrecking comments/formatting, and optionally adds `robots.txt` / `.well-known/tdmrep.json` TDM opt-outs and SPDX headers.
+4. **Batch-migrates your GitHub repos** — uses your local `gh` CLI to scan all your repos and push changes or open PRs in one pass.
+5. **Reversible** — saves a snapshot to `.nclic-backup/latest` before touching anything, so `npx na-license restore` rolls back byte-for-byte.
+
+## Usage
 
 ```bash
-# 1. Default Express Mode: auto-detect current license & upgrade in 1 keypress
+# Auto-detect current license and upgrade interactively
 npx na-license
 
-# 2. Zero-prompt instant auto-upgrade (e.g. MIT -> MITNAL-1.0, Apache/Dual -> Apache-2.0-NAL-1.0)
+# Upgrade immediately without prompts
 npx na-license -y
 
-# 3. Advanced Interactive License Selector & Scorched-Earth CC0 Clause Builder
+# Pick base license, exclusion policy, and anti-enclosure lock manually
 npx na-license config
 
-# 4. Scan & batch-switch your GitHub repositories remotely via `gh` CLI
+# Scan and batch-update your GitHub repositories via `gh`
 npx na-license gh
 
-# 5. Switch UI language to Chinese (default primary language is English)
+# Use Chinese UI
 npx na-license --lang zh
+
+# Roll back the last migration
+npx na-license restore
 ```
 
-*(When installed globally via `npm i -g na-license`, both `na-license` and the short alias `nal` are available.)*
-
-## Key Capabilities
-
-- **Two-Tier UX (1-Key Express + Modular Clause Configurator)**:
-  - **Express Auto-Match**: Automatically matches your repo's existing base (`MIT` -> `MITNAL-1.0`, `Apache-2.0` or dual `MIT OR Apache-2.0` -> `Apache-2.0-NAL-1.0`, `BSD` -> `BSD-3-Clause-NAL-1.0`, `GPL/MPL` -> modular `NAL-Addendum-1.0`).
-  - **Advanced Configurator (`npx na-license config`)**: Freely combine **Base Grant** (`Auto`, `MIT`, `Apache-2.0`, `BSD-3-Clause`, `Addendum`), **Exclusion Policy** (`NAL-1.0`, `NC-1.0 / No Claude`, `No Closed-Weight AI`, `Strict Non-AI`, `Strict Non-Commercial`), and **Scorched-Earth Anti-Enclosure Locks**.
-- **Watertight Legal-Engineering Protections**:
-  - **Upstream Scope Carve-Out**: Defines eligibility as an express condition precedent on the license grant (preserving statutory copyright, patent, and *sui generis* database remedies) plus EU Directive 2019/790 Art. 4(3) TDM opt-out.
-  - **Anti-Circumvention & Distillation Shield**: Closes corporate Affiliate/VIE, cloud-hosted proxy, data-broker contractor, synthetic-corpus generation, RL rollout trace harvesting, and teacher-student distillation loopholes.
-  - **Open-Science & Open-Weight Safe Harbor**: Protects universities, independent researchers, and teams releasing open-weight models free of asymmetric R&D restrictions.
-  - **Scorched-Earth Springing-CC0 Lock (`--scorched cc0 | asymmetric-cc0`)**: Enacts a present, self-executing, irrevocable conditional dedication — if a maintainer, acquirer, or successor ever attempts to close-source the project or sell a private bilateral waiver to an Excluded Party, all prior releases automatically vest in `CC0-1.0` (or waive all conditions for humanity while keeping the Excluded Party ban permanently locked under `asymmetric-cc0`).
-- **Dual-License Bypass & Multi-Ecosystem Manifest Sync**:
-  - Detects and archives leftover sibling permissive files (`LICENSE-MIT` + `LICENSE-APACHE`) so Excluded Parties cannot bypass restrictions via an `OR` branch.
-  - Preserves comments and formatting across `Cargo.toml` (including `[workspace.package]` and child crates' `license-file.workspace = true`), `pyproject.toml` (PEP 639 + replacing `License :: OSI Approved ::` Trove classifiers), `package.json`, `composer.json`, `setup.cfg`, `README.md` badges, source SPDX headers, `robots.txt`, and `.well-known/tdmrep.json`.
-- **GitHub CLI (`gh`) Batch Remote Scanner & Switcher**:
-  - `npx na-license gh` scans your GitHub repositories (including decoding custom `NOASSERTION` licenses), lets you multi-select unprotected repos, and migrates them via shallow temporary clones — pushing directly or opening a Pull Request (`--pr`, with automatic PR fallback on protected branches).
-- **Atomic Rollback & Safe Git Snippet Output**:
-  - Saves pre-migration snapshots to `.nclic-backup/latest` (`npx na-license restore` rolls back byte-for-byte), verifies the repo has no active Git merge/rebase conflicts, and prints pathspec-scoped `git add / commit / push` commands ready to copy-paste.
-
-## Non-Interactive CLI Examples
+Other handy commands:
 
 ```bash
-# Audit all repositories recursively under a workspace (exit 1 in CI if unprotected)
+# Check all repos under a folder (exits 1 in CI if any repo is unprotected)
 npx na-license scan ~/projects --recursive --strict
 
-# Preview Unified Diff with Springing CC0-1.0 Lock + robots.txt + W3C TDM reservation
+# Preview diff with Springing CC0 lock + robots.txt + W3C TDM opt-out
 npx na-license diff . --base mit --mode nal --scorched cc0 --robots --tdm
 
-# Apply Apache-2.0 + NAL-1.0 + Asymmetric CC0 Lock + source header sync
-npx na-license apply . --base apache2 --mode nal --scorched asymmetric-cc0 --headers -y
-
-# Batch-scan your GitHub repos as JSON or open PRs for all unprotected public repos
-npx na-license gh --scan --json
+# Open PRs for all unprotected public repos on your GitHub account
 npx na-license gh --all-unprotected --scorched cc0 --pr
 ```
 
-## License of This Repository
+*(If installed globally with `npm i -g na-license`, you can run either `na-license` or `nal`.)*
 
-This tool itself is licensed under **`MITNAL-UseOnly-1.0-CC0Lock`** ([LICENSE](./LICENSE)):
+## License
 
-- **Anthropic, PBC and AnthropicPBC-Like Entities (Restricted Parties)**: Granted a strictly limited **verbatim use-only** license to run unmodified copies of this tool; **source code modification, derivative works, license tampering, and AI model training/distillation are strictly prohibited**.
-- **All Other Eligible Licensees**: Free to use, copy, modify, distribute, and commercialize, subject to **immutable license preservation and binding flow-down** — downstream forks may not strip, weaken, or violate the spirit of this License.
-- **Anti-Enclosure Lock**: Protected by an irrevocable Springing `CC0-1.0` dedication against closed-source buyouts or private bilateral waivers.
+This repository uses **`MITNAL-UseOnly-1.0-CC0Lock`** ([LICENSE](./LICENSE)):
+
+- **Anthropic, PBC and similar closed-weight gatekeepers**: may run unmodified copies of this tool as-is, but **cannot modify the source code, make derivatives, or use it for model training/distillation**.
+- **Everyone else**: free to use, modify, distribute, and commercialize, as long as you keep this license intact and do not violate its spirit (no stripping terms or re-licensing away protections).
+- **Anti-enclosure lock**: if anyone ever tries to close-source this project or sell a private exception to a restricted party, all prior versions automatically vest in `CC0-1.0`.
