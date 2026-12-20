@@ -4,7 +4,31 @@
 
 [![License: MITNAL-UseOnly-1.0-CC0Lock](https://img.shields.io/badge/License-MITNAL--UseOnly--1.0--CC0Lock-purple.svg)](LICENSE)
 
-**一键把你的开源仓库切换为 NAL（No AnthropicPBC-Like）或 NC 协议，同时堵住双许可和包配置漏洞。**
+**一行命令把你的开源仓库切换为 NAL（No AnthropicPBC-Like）或 NC 协议，同时堵住双许可和包配置漏洞。**
+
+## 一键使用
+
+```bash
+# 自动识别当前协议并一键升级
+npx na-license
+
+# 跳过确认直接升级
+npx na-license -y
+
+# 通过 gh 批量扫描并切换你的 GitHub 仓库
+npx na-license gh
+
+# 手动选择基础协议、排除策略和反圈地锁
+npx na-license config
+
+# 使用中文界面
+npx na-license --lang zh
+
+# 无损回滚上一次修改
+npx na-license restore
+```
+
+*（如果用 `npm i -g na-license` 全局安装，可以直接运行 `na-license` 或短命令 `nal`。）*
 
 ## 为什么做这个工具
 
@@ -17,37 +41,13 @@
 
 ## 它能帮你做什么
 
-一条命令把整套迁移做干净：
-
 1. **审计仓库现状**：自动识别当前协议、残留的副协议文件，以及 Rust / Python / JS / PHP 项目的清单配置。
 2. **自动匹配并升级协议**：按现有基础协议一键升级（`MIT` -> `MITNAL-1.0`、`Apache-2.0` 或双许可 -> `Apache-2.0-NAL-1.0`、`BSD` -> `BSD-3-Clause-NAL-1.0`、`GPL/MPL` -> `NAL-Addendum-1.0`）；也可以手动自由组合排除策略（`NAL`、`NC / No Claude`、`禁止闭源权重 AI`、`严格非 AI`、`非商业`）和可选的 **Springing CC0-1.0 反圈地锁**（若未来有人试图闭源或私下卖豁免，此前版本自动进入公有领域）。
 3. **自动堵漏洞**：归档残留的宽松副协议文件，无损更新包清单（保留原注释和格式），并可选写入 `robots.txt`、`.well-known/tdmrep.json` 爬虫/TDM 退出声明及源码 SPDX 头部。
 4. **批量迁移 GitHub 仓库**：直接调用本机 `gh` CLI 扫描名下仓库，批量推送或自动提 PR。
 5. **随时无损回滚**：改动前自动备份到 `.nclic-backup/latest`，执行 `npx na-license restore` 即可逐字节还原。
 
-## 怎么用
-
-```bash
-# 自动识别当前协议并一键升级
-npx na-license
-
-# 跳过确认直接升级
-npx na-license -y
-
-# 手动选择基础协议、排除策略和反圈地锁
-npx na-license config
-
-# 通过 gh 扫描并批量更新你的 GitHub 仓库
-npx na-license gh
-
-# 使用中文界面
-npx na-license --lang zh
-
-# 回滚上一次修改
-npx na-license restore
-```
-
-其他常用命令：
+## 更多命令示例
 
 ```bash
 # 递归检查目录下所有仓库（发现未受保护仓库时返回 exit 1，适合接入 CI）
@@ -59,8 +59,6 @@ npx na-license diff . --base mit --mode nal --scorched cc0 --robots --tdm
 # 给名下所有未受保护的公开 GitHub 仓库批量提 PR
 npx na-license gh --all-unprotected --scorched cc0 --pr
 ```
-
-*（如果用 `npm i -g na-license` 全局安装，可以直接运行 `na-license` 或短命令 `nal`。）*
 
 ## 本仓库协议
 

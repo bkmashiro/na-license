@@ -4,7 +4,31 @@
 
 [![License: MITNAL-UseOnly-1.0-CC0Lock](https://img.shields.io/badge/License-MITNAL--UseOnly--1.0--CC0Lock-purple.svg)](LICENSE)
 
-**Switch your open-source repos to NAL (No AnthropicPBC-Like) or NC licenses — without leaving dual-license loopholes behind.**
+**One command to switch your open-source repos to NAL (No AnthropicPBC-Like) or NC licenses — without leaving dual-license loopholes behind.**
+
+## One-Command Usage
+
+```bash
+# Auto-detect your repo's current license and upgrade in one step
+npx na-license
+
+# Upgrade immediately without prompts
+npx na-license -y
+
+# Batch-scan and switch your GitHub repositories via `gh`
+npx na-license gh
+
+# Pick base license, exclusion policy, and anti-enclosure lock manually
+npx na-license config
+
+# Chinese UI
+npx na-license --lang zh
+
+# Roll back the last migration byte-for-byte
+npx na-license restore
+```
+
+*(Install globally with `npm i -g na-license` to use `na-license` or the short alias `nal`.)*
 
 ## Why
 
@@ -17,37 +41,13 @@ Manually switching a repository's license is tedious and error-prone:
 
 ## What `na-license` Does
 
-Run one command and it handles the whole migration cleanly:
-
 1. **Audits your repo** — detects your current license, dual-license leftovers, and manifest files across Rust, Python, JS/TS, and PHP.
 2. **Matches & upgrades your license** — automatically maps your existing base license (`MIT` -> `MITNAL-1.0`, `Apache-2.0` / dual `MIT OR Apache-2.0` -> `Apache-2.0-NAL-1.0`, `BSD` -> `BSD-3-Clause-NAL-1.0`, `GPL/MPL` -> `NAL-Addendum-1.0`), or lets you mix and match base grants, exclusion policies (`NAL`, `NC / No Claude`, `No Closed-Weight AI`, `Strict Non-AI`, `Non-Commercial`), and an optional **Springing CC0-1.0** anti-enclosure lock (which releases prior versions into the public domain if anyone ever tries to close-source the project or sell a private waiver).
 3. **Closes loopholes automatically** — archives leftover permissive `LICENSE-*` files, updates manifest metadata without wrecking comments/formatting, and optionally adds `robots.txt` / `.well-known/tdmrep.json` TDM opt-outs and SPDX headers.
 4. **Batch-migrates your GitHub repos** — uses your local `gh` CLI to scan all your repos and push changes or open PRs in one pass.
 5. **Reversible** — saves a snapshot to `.nclic-backup/latest` before touching anything, so `npx na-license restore` rolls back byte-for-byte.
 
-## Usage
-
-```bash
-# Auto-detect current license and upgrade interactively
-npx na-license
-
-# Upgrade immediately without prompts
-npx na-license -y
-
-# Pick base license, exclusion policy, and anti-enclosure lock manually
-npx na-license config
-
-# Scan and batch-update your GitHub repositories via `gh`
-npx na-license gh
-
-# Use Chinese UI
-npx na-license --lang zh
-
-# Roll back the last migration
-npx na-license restore
-```
-
-Other handy commands:
+## More CLI Examples
 
 ```bash
 # Check all repos under a folder (exits 1 in CI if any repo is unprotected)
@@ -59,8 +59,6 @@ npx na-license diff . --base mit --mode nal --scorched cc0 --robots --tdm
 # Open PRs for all unprotected public repos on your GitHub account
 npx na-license gh --all-unprotected --scorched cc0 --pr
 ```
-
-*(If installed globally with `npm i -g na-license`, you can run either `na-license` or `nal`.)*
 
 ## License
 
