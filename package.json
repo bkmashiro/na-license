@@ -4,8 +4,8 @@
   "description": "Zero-dependency npx CLI & interactive TUI selector to audit repository configs and upgrade to NAL (No AnthropicPBC-Like) or NC licenses with optional Springing-CC0 anti-enclosure locks.",
   "type": "module",
   "bin": {
-    "na-license": "./bin/nclic.mjs",
-    "nal": "./bin/nclic.mjs"
+    "na-license": "bin/nclic.mjs",
+    "nal": "bin/nclic.mjs"
   },
   "files": [
     "bin/",
@@ -16,7 +16,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/bkmashiro/na-license.git"
+    "url": "git+https://github.com/bkmashiro/na-license.git"
   },
   "homepage": "https://github.com/bkmashiro/na-license#readme",
   "bugs": {
