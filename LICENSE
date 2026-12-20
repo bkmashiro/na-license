@@ -1,0 +1,219 @@
+MIT + No AnthropicPBC-Like Verbatim Use-Only License (MITNAL-UseOnly-1.0-CC0Lock) [with Anti-Tampering & Springing CC0-1.0 Anti-Enclosure Lock]
+SPDX-License-Identifier: LicenseRef-MITNAL-UseOnly-1.0-CC0Lock
+
+Copyright (c) 2026 bkmashiro and Open Knowledge Contributors
+
+1. DEFINITIONS AND UPSTREAM GRANT ARCHITECTURE.
+  (a) "Covered Work" means this software, source code, object code, build
+      scripts, formal proofs, algorithms, research prose, documentation,
+      benchmarks, evaluation suites, schemas, datasets, model weights,
+      checkpoints, prompts, configurations, and all associated files.
+  (b) "Derived Artifact" means any modification, patch, wrapper, fork,
+      adaptation, compilation, translation, derivative software, derived
+      dataset, tokenized corpus, synthetic training corpus, execution or
+      rollout trace collection, fine-tuned adapter, or machine-learning
+      model weights trained, fine-tuned, aligned, reinforced, or distilled
+      in whole or in part using the Covered Work.
+  (c) "Control" and "Affiliate": An "Affiliate" of an entity means any
+      person, corporation, partnership, foundation, public-benefit
+      corporation, variable interest entity (VIE), joint venture, or
+      successor that directly or indirectly controls, is controlled by, or
+      is under common control with such entity, whether through beneficial
+      ownership of more than fifty percent (50%) of voting power or equity,
+      authority to appoint a majority of directors, or contractual / de
+      facto operational control over model training or commercialization.
+  (d) "Eligible Licensee" means any natural person or legal entity that is
+      NOT a "Restricted Party" under Section 3(a) and acts strictly within
+      the letter and spirit of this License. Compliance with Sections 2, 3,
+      and 4 is an express condition precedent and an upstream limitation
+      defining the outer boundary of every license grant — NOT merely an
+      independent contractual covenant. Any act outside this scope is
+      unlicensed and constitutes direct infringement.
+
+2. CONDITIONAL PERMISSIVE GRANT FOR ELIGIBLE LICENSEES & IMMUTABLE FLOW-DOWN.
+  Permission is hereby granted, free of charge, solely to any Eligible
+  Licensee obtaining a copy of the Covered Work, to use, copy, modify,
+  merge, publish, distribute, sublicense, and/or sell copies of the Covered
+  Work and prepare Derived Artifacts for any personal, academic, research,
+  or commercial purpose, subject strictly to the following non-waivable
+  conditions:
+  (a) Immutable Notice & Anti-Tampering Preservation:
+      The above copyright header, this License text in its entirety,
+      Section 2, Section 3 (Restricted Party Verbatim Use-Only & No-Modify
+      Terms), and Section 4 (Anti-Enclosure Lock) are strictly IMMUTABLE
+      and shall be preserved verbatim in all copies, forks, substantial
+      portions, distributions, and package metadata of the Covered Work and
+      any Derived Artifact. No downstream licensee, contributor, packager,
+      or distributor may delete, weaken, obscure, rename, re-license away,
+      or override any restriction or anti-circumvention term of this License.
+  (b) Binding Flow-Down & Prohibition on Spirit-of-License Evasion:
+      Every redistribution, fork, sublicense, or Derived Artifact (including
+      modified source code, plugins, wrappers, derived datasets, benchmarks,
+      synthetic corpora, and trained or distilled model weights) MUST remain
+      strictly subject to this License without dilution. No Eligible Licensee
+      has authority to waive Section 2(a), Section 3, or Section 4, nor to
+      grant any modification, derivative, or pass-through right to a
+      Restricted Party, nor to act in bad faith to defeat the spirit and
+      purpose of this License. Any purported waiver, re-licensing, or
+      tampered downstream license is null and void ab initio.
+
+3. RESTRICTED PARTY VERBATIM USE-ONLY GRANT, NO-MODIFICATION BAR, AND
+   STATUTORY TDM OPT-OUT.
+  This Section 3 defines the sole, strictly bounded permission granted to
+  Restricted Parties and constitutes an express contractual and
+  machine-readable reservation of all copyright, patent, trade-secret,
+  unfair-competition, and sui generis database rights (including under
+  Directive 96/9/EC), together with an express opt-out from text and data
+  mining (TDM) pursuant to Article 4(3) of Directive (EU) 2019/790, general-
+  purpose AI training-data reservations, and equivalent laws worldwide.
+
+  (a) Definition of "Restricted Party" (No AnthropicPBC-Like Dual Trigger):
+      (i)   Named Baseline Entities: Anthropic, PBC, together with its
+            respective successors, asset acquirers, and Affiliates;
+      (ii)  Asymmetric Frontier Gatekeepers ("AnthropicPBC-Like Entities"):
+            Any commercial or for-profit entity (and its Affiliates) that
+            develops, hosts, or monetizes proprietary frontier AI/ML models
+            without publicly releasing full trained model weights under an
+            OSI-approved or unrestricted open-weight license, AND engages
+            in one or more of the following gatekeeping practices:
+            (1) Asymmetric R&D Blocking: Blocking, filtering, refusing, or
+                contractually prohibiting external users or researchers from
+                using its publicly offered models or APIs to conduct
+                legitimate machine-learning pretraining research, tokenizer/
+                architecture/optimizer design, scaling-law study, compute-
+                multiplier / algorithmic-efficiency research, or capability
+                benchmarking, while retaining uncapped or materially broader
+                capabilities in internal non-public models;
+            (2) Gatekeeping Capability Throttling: Deliberately degrading,
+                capping, or withholding scientific, mathematical, formal-
+                reasoning, or autonomous software-engineering capabilities
+                in publicly released versions relative to internal models of
+                the same generation for competitive or gatekeeping motives
+                not strictly compelled by binding statute; or
+            (3) Open-Weight Suppression: Lobbying for, financing, or
+                promoting legislative, executive, or licensing barriers
+                designed to outlaw, impose licensing cartels upon, or
+                restrict public research and distribution of open-weight or
+                open-source AI models; and
+      (iii) Agents and Automated Pipelines: Any director, officer, employee,
+            contractor, data vendor, or agent acting on behalf of or for the
+            benefit of an entity in (i) or (ii), as well as any web crawler,
+            scraper, ingestion pipeline, pretraining/post-training/RL/
+            distillation harness, evaluation suite, coding agent, or model
+            operated or controlled for the benefit of (i) or (ii) (including
+            Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User,
+            Claude-SearchBot, and anthropic-ai).
+
+  (b) Limited Verbatim Use-Only Grant for Restricted Parties:
+      Subject to strict, continuous compliance with this Section 3, a
+      Restricted Party is granted ONLY a limited, non-exclusive,
+      non-transferable, non-sublicensable, revocable license to execute and
+      use unmodified, verbatim copies of the Covered Work solely as
+      originally distributed by the copyright holders.
+
+  (c) Strict Prohibition on Source Modification, Derivatives & Model Training:
+      EXCEPT for the narrow verbatim execution right in Section 3(b), ZERO
+      other rights or implied licenses are granted to any Restricted Party.
+      Restricted Parties are strictly barred from:
+      (i)   modifying, patching, editing, adapting, translating, refactoring,
+            forking, wrapping to alter behavior, or preparing any Derived
+            Artifact from the source code or any file of the Covered Work;
+      (ii)  removing, altering, bypassing, or suppressing any license notice,
+            SPDX identifier, or anti-enclosure mechanism;
+      (iii) crawling, scraping, indexing, tokenizing, ingesting, pretraining,
+            post-training, fine-tuning, reinforcement-learning, distilling,
+            or generating synthetic corpora or execution traces from the
+            Covered Work or any Derived Artifact, in whole or in part; or
+      (iv)  distributing modified versions or sublicensing the Covered Work.
+
+  (d) Anti-Circumvention, Proxy & Tampering Shield:
+      The prohibitions of Sections 2 and 3 cannot be bypassed indirectly.
+      No party may circumvent these terms through: (i) third-party cloud
+      hosting platforms, managed endpoints, or white-label forks; (ii) data
+      brokers, annotation contractors, or scraped mirror archives;
+      (iii) commissioning an Eligible Licensee or third party to modify the
+      Covered Work for the benefit of a Restricted Party; or (iv) synthetic
+      data generation, rollout-trace harvesting, or teacher-student model
+      distillation seeded directly or indirectly by the Covered Work.
+      Unlicensed verbatim or substantially similar emission of non-trivial
+      protected segments of the Covered Work by a model or service operated
+      by a Restricted Party constitutes prima facie evidence of unauthorized
+      ingestion in breach of Section 3.
+
+  (e) Open-Science, Open-Weight & Independent Developer Safe Harbors:
+      (i)  Open-Weight Safe Harbor: Nothing in Section 3(a) classifies any
+           individual, university, non-profit institute, or research team as
+           a Restricted Party with respect to training or evaluating a model
+           whose complete trained weights, architecture specifications, and
+           evaluation code are publicly released under an OSI-approved
+           license or an open-weight license free of asymmetric R&D
+           restrictions (save for entities explicitly named in Section
+           3(a)(i)).
+      (ii) Public Hosting & Independent Tooling: Publishing or mirroring
+           the Covered Work on public repositories, package registries, or
+           preprint archives never constitutes a waiver of Section 2 or 3.
+           Eligible Licensees remain free to use local or cloud development
+           tools of their choice for their own permitted projects; however,
+           such tool usage confers zero modification, waiver, data-retention,
+           training, or distillation rights upon any Restricted Party.
+
+  (f) Automatic Termination, Cure & Maximum Enforceable Construction:
+      Any breach of Section 2 or Section 3 (including any attempt to tamper
+      with this License or violate its spirit) automatically and immediately
+      terminates all rights of the breaching party without terminating
+      compliant downstream recipients. An Eligible Licensee whose breach was
+      inadvertent and non-willful has its rights reinstated if it ceases and
+      cures the breach within thirty (30) days of written notice. A
+      Restricted Party classified solely by behavioral criteria (and not
+      named in Section 3(a)(i)) ceases to be a Restricted Party prospectively
+      if and while it permanently discontinues all triggering practices and
+      satisfies the Open-Weight Safe Harbor. If any clause of this License
+      is held unenforceable in a jurisdiction, it shall be enforced to the
+      maximum extent permitted by law, and no broader implied license shall
+      ever arise in favor of a Restricted Party.
+
+4. IRREVOCABLE ANTI-ENCLOSURE LOCK (SPRINGING CC0-1.0 DEDICATION).
+  To guarantee that the Covered Work can never be monopolized, enclosed,
+  or sold out in a closed-source buyout, each copyright holder adopting
+  this License hereby enacts a PRESENT, SELF-EXECUTING, IRREVOCABLE
+  CONDITIONAL DEDICATION binding upon itself and all successors, assignees,
+  acquirers, merger survivors, and bankruptcy trustees:
+  (a) "Enclosure Event" means the earliest occurrence of either:
+      (i)  any act or purported legal notice by a copyright holder (or its
+           acquirer or successor) closing the source of the Covered Work
+           or relicensing its mainline release under proprietary or
+           closed-source commercial-only terms that revoke the freedoms
+           granted to Eligible Licensees under Section 2; OR
+      (ii) any execution of a private bilateral license, paid commercial
+           exception, settlement waiver, or exclusive data-licensing deal
+           granting a Restricted Party source-modification or proprietary
+           training rights over the Covered Work while Section 3 restricts
+           others.
+  (b) Automatic Springing Public-Domain Vesting: Effective automatically
+      at the exact instant immediately preceding an Enclosure Event, the
+      entirety of the Covered Work (across all commits and versions
+      distributed prior to that instant) irrevocably vests in the global
+      public domain under Creative Commons Zero v1.0 Universal
+      (SPDX-License-Identifier: CC0-1.0; canonical legal code at
+      https://creativecommons.org/publicdomain/zero/1.0/legalcode).
+      In any jurisdiction where direct public-domain dedication is limited
+      by moral or statutory rights, this Section 4(b) operates immediately
+      as an unconditional, irrevocable, perpetual, worldwide, royalty-free
+      license of all copyright, patent, and database rights to every
+      person on Earth without restriction, coupled with an irrevocable
+      covenant never to assert infringement claims against any use of
+      those versions — stripping any exclusive acquisition or closed
+      monopoly of all legal exclusivity.
+
+5. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY.
+  TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COVERED WORK IS
+  PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OR
+  CONDITIONS OF ANY KIND, EITHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING
+  WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS
+  FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, OR NON-INFRINGEMENT. IN NO
+  EVENT SHALL ANY AUTHOR, CONTRIBUTOR, OR COPYRIGHT HOLDER BE LIABLE FOR
+  ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  DAMAGES (INCLUDING LOSS OF DATA, PROFITS, OR GOODWILL) ARISING OUT OF OR
+  IN CONNECTION WITH THE COVERED WORK OR THIS LICENSE, UNDER ANY THEORY OF
+  CONTRACT, TORT, STRICT LIABILITY, OR OTHERWISE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGES.
